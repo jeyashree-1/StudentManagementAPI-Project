@@ -1,0 +1,6 @@
+Flask
+Flask-SQLAlchemy
+Flask-Marshmallow
+marshmallow
+Flask-CORS
+pytest
