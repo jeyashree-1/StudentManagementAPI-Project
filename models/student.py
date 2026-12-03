@@ -18,3 +18,8 @@ class Student(db.Model):
             "age": self.age,
             "department": self.department
         }
+
+class Admin(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False)
