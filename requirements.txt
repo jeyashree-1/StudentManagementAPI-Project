@@ -4,3 +4,4 @@ Flask-Marshmallow
 marshmallow
 Flask-CORS
 pytest
+gunicorn
