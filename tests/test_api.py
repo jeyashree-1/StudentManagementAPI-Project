@@ -1,3 +1,4 @@
+
 import pytest
 from app import app, db, Student
 
@@ -90,3 +91,37 @@ def test_delete_student(client):
     response = client.delete("/students/1")
     assert response.status_code == 200
     assert response.json["message"] == "Student deleted successfully"
+
+
+def test_empty_name(client):
+    response = client.post("/students", json={
+        "name": "",
+        "email": "test@gmail.com",
+        "age": 21,
+        "department": "IT"
+    })
+    assert response.status_code == 400
+
+
+def test_invalid_age(client):
+    response = client.post("/students", json={
+        "name": "Arun",
+        "email": "arun@gmail.com",
+        "age": 10,
+        "department": "IT"
+    })
+    assert response.status_code == 400
+
+
+def test_duplicate_email(client):
+    student = {
+        "name": "Arun",
+        "email": "arun@gmail.com",
+        "age": 21,
+        "department": "IT"
+    }
+
+    client.post("/students", json=student)
+    response = client.post("/students", json=student)
+
+    assert response.status_code == 409
